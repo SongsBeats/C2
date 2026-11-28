@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, MailCheck } from "lucide-react";
 import { recordConsent } from "../lib/consent";
 import { GRIEVANCE_OFFICER } from "../lib/privacy-config";
+import { ConsentNotice } from "./consent-notice";
 import "./consent.css";
 
 const REQUEST_TYPES = [
@@ -111,6 +112,12 @@ export function DataRightsForm() {
       </label>
       <fieldset className="consent-fieldset">
         <legend>Your consent</legend>
+        <ConsentNotice
+          data="name, email, request type, relationship and any details you add"
+          purpose="to verify your identity and act on your request"
+          recipients="our mailbox provider (Zoho Mail) and, if configured, our request-tracking tool"
+          retention="3 years after your request is closed"
+        />
         <label className="consent-check">
           <input name="consent" type="checkbox" required />
           <span>

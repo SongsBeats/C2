@@ -109,6 +109,75 @@ Started: 28 Nov 2026 (IST). Law referenced: Digital Personal Data Protection Act
 
 ---
 
+## 5. Second pass (28 Nov 2026): stricter re-check, icon, legal entity
+
+### Decisions
+| # | Decision | Why |
+| --- | --- | --- |
+| D25 | Launcher icon replaced: robot -> soft puffy five-point **star mascot** (`StarMascotIcon` in `src/components/chatbot-icons.js`): brand-blue gradient body, soft highlight, navy #0F1E4A eyes, small blush, smile, gold #F5B942 scarf. Idle bob/wobble, blink, glancing eyes in `chatbot.css`; all disabled under `prefers-reduced-motion`. Launcher button is now a light surface (white to #e8f4fa) so the blue star reads; it turns brand-blue with an X when open. CE logo avatars inside the chat are unchanged. Icon 40px in a 56px button (52px mobile). | Matches the user's reference style, recoloured to the site. **Note:** the sub-agent could not open the reference image (private file) and built from the written description; parent should compare against the reference |
+| D26 | Legal entity filled in one place, `LEGAL_ENTITY` in `src/lib/privacy-config.js`: COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, ROC Hyderabad, inc. 9 Oct 2025, H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090. Used in Privacy Notice, Terms (+ jurisdiction Hyderabad, Telangana), grievance card, footer, breach runbook templates. Contact stays info@corevolvix.com (no email on MCA record). Grievance Officer name is still a placeholder. | Confirmed by the owner. The earlier-pasted COREVO PRIVATE LIMITED (Delhi) details were **not** used anywhere |
+| D27 | **Verify MCA master data:** aggregator sites list NIC description "AIR TRANSPORT" for code 62. NIC 62 is computer programming, consultancy and related activities, so this is almost certainly an aggregator mislabel. The owner should check the official MCA master data / incorporation documents | Entity details are published on the site |
+| D28 | `NOTICE_VERSION` bumped to `2026-11-28.2` | Notice and consent texts changed materially, so earlier consents are invalid and everyone is asked again |
+| D29 | New `ConsentNotice` block shown with every consent request (chat, contact form, data-rights form): itemised data, purpose, recipients, retention, how to withdraw, rights/Board complaint, contact | Rule 3 / s.5: notice must accompany the consent request, itemised, plain language |
+| D30 | **Age gate:** separate required "I am 18 or older" checkbox on chat and contact form; chat API refuses unless `consent.adult === true`. No verifiable-parental-consent flow, because the services are business-to-business and not for children. Privacy Notice says so, says no tracking/targeted advertising of children, and gives guardians a route via the data-rights form | s.9. Self-declaration is not verification; flagged for counsel (see checklist) |
+| D31 | New **Consent centre** on `/privacy#consent-centre`: shows each purpose and gives one-click withdrawal; the data-rights form handles withdrawal of consents given by email | s.6(4): withdrawal as easy as giving consent |
+| D32 | Added Privacy Notice sections: consequences of withdrawal, Purpose limitation, Consent Managers | s.6(4)-(6), s.5, Rule 4 |
+| D33 | Data-rights form keeps a required consent checkbox | Used only to process the request. **[LEGAL REVIEW]** counsel may prefer relying on s.7 (legitimate use / compliance) so exercising a right is never conditional on consent |
+| D34 | Runbook: added Rule 6 log-retention (one year), processor breach-notification, how to deliver user notices | Rule 6, Rule 7 |
+
+### Gaps found in the re-check and fixed
+1. Consent requests lacked an itemised, standalone notice at the point of consent -> `ConsentNotice` (D29).
+2. No age/children handling -> age gate + notice text (D30).
+3. Withdrawal only possible for banner purposes and chat -> consent centre + data-rights route (D31).
+4. No statement of effects of withdrawal or purpose limitation -> added (D32).
+5. Consent Manager not mentioned -> added.
+6. Legal entity/address were placeholders -> filled (D26).
+7. Notice version unchanged despite new wording -> bumped (D28).
+8. Breach runbook missing Rule 6 log retention and the processor-notification duty -> added.
+
+### DPDP compliance checklist (Act 2023 / Rules 2025)
+Status: Done = implemented in code/docs; Partial = implemented but needs process, storage or counsel; Open = not done.
+
+| Requirement | Section / Rule | Status | Where implemented |
+| --- | --- | --- | --- |
+| Lawful processing only on consent or listed legitimate use | s.4, s.7 | Partial | Consent for chat, enquiry, updates, analytics/marketing; basis per purpose in `/privacy` table; counsel to confirm s.7 uses |
+| Notice before/at consent: itemised data and purpose | s.5(1), r.3 | Done | `ConsentNotice` in `consent-notice.js`; `/privacy` table; forms and chat |
+| Notice in clear, plain language, standalone | s.5, s.6(2), r.3 | Done | `/privacy`; short notice beside every consent box |
+| Notice: how to withdraw consent, exercise rights, complain to Board | s.5(1)(ii)-(iii), r.3 | Done | `ConsentNotice`, `/privacy#consent`, `#rights`, `#board`, `/data-rights` |
+| Notice available in English / Eighth Schedule languages | s.5(3), s.6(3) | Partial | English now; translation on request stated; translations are open item O11 |
+| Consent free, specific, informed, unconditional, unambiguous, affirmative action | s.6(1) | Done | Unticked checkboxes; per-purpose; `consent-banner.js`, `chatbot.js`, `contact-form.js`, `data-rights-form.js` |
+| No bundled consent; optional consent not a condition of service | s.6(1), s.6(2) | Done | Separate enquiry/updates/age boxes; analytics/marketing off by default; Privacy Notice states this |
+| Consent request gives contact of DPO / person answering | s.6(3), r.3 | Done | Grievance Officer email in `ConsentNotice`; footer; `/privacy#grievance` |
+| Withdrawal as easy as giving; effects explained | s.6(4)-(6) | Done | Footer "Privacy settings", chat "Withdraw", consent centre, `/data-rights`; `/privacy#consent` effects text |
+| Consent records / ability to prove consent | s.6(10) | Partial | Local + `/api/consent` log; **durable store missing** (O1) |
+| Consent Managers | s.6(7)-(9), r.4 | Partial | `/privacy#consent-managers`; no integration (none registered/required yet) |
+| Purpose limitation, minimisation | s.5, s.8(7) | Done | `/privacy#purpose`; minimal form fields; no chat transcripts stored |
+| Retention and erasure when purpose served | s.8(7), s.12 | Partial | Retention table in `/privacy`; **no automated erasure**, manual SOP needed (O10) |
+| Accuracy, completeness | s.8(3) | Partial | Correction right and form; user-supplied data |
+| Reasonable security safeguards | s.8(5), r.6 | Partial | HTTPS/HSTS, CSP + headers, same-origin CORS, rate limits, key in header, PII-free logs. Open: MFA, durable limiter, log retention 1 year, DPAs (O6, O13) |
+| Breach: intimate Board without delay + 72h detailed report; notify users | s.8(6), r.7 | Done (docs) | `BREACH_RUNBOOK.md`; owner must name roles and test |
+| Processors engaged only under contract | s.8(2) | Open | Listed in `/privacy`; DPAs not yet signed/confirmed (O5) |
+| Publish business contact of DPO / answering person | s.8(9), r.9 | Done | Footer + `/privacy#grievance` + `/terms`; officer name is a placeholder (O3) |
+| Grievance redressal and response time | s.8(10), r.14(3) | Partial | `/data-rights` + email; 7/30-day targets (rule max 90 days); needs SOP |
+| Right to access summary | s.11 | Done (form) | `/data-rights`; fulfilment manual |
+| Correction / completion / updating / erasure | s.12 | Done (form) | `/data-rights` |
+| Right of grievance redressal; Board complaint after exhausting it | s.13 | Done | `/privacy#board` (route/commencement to verify) |
+| Right to nominate | s.14 | Done | `/data-rights` nominate option; `/privacy#rights` |
+| Children: verifiable parental consent, no tracking/behavioural monitoring/targeted ads | s.9, r.10-11 | Partial | Age gate (18+), "not for children" position, no tracking exists. **Decision for counsel:** self-declaration is not verification; if minors could use the site, VPC is required |
+| Cross-border transfer restrictions | s.16 | Partial | Disclosed (Gemini, Vercel); counsel to check against any government restriction list |
+| Significant Data Fiduciary duties (DPO in India, DPIA, audit) | s.10 | N/A (verify) | Not expected at this scale; revisit if notified |
+| Publish identity of fiduciary | s.5, r.3 | Done | Legal entity in `/privacy`, `/terms`, footer (D26) |
+| Duties of Data Principal (no false grievance) | s.15 | Done | `/terms#data-protection` |
+
+### Second-pass verification
+- `npm run lint` clean; `npm run build` passes (12 routes); `npm run test:seo` 10/10.
+- Browser checks: launcher (desktop + mobile), icon close-up, chat consent screen with notice + age gate, chat open after consent, consent centre, contact form consents, footer.
+
+### Added open items
+- **O13** Confirm entity details and the NIC activity text against MCA master data (D27).
+- **O14** Decide on children: keep "adults only" self-declaration or add verifiable parental consent.
+- **O15** Compare the star icon with the reference image and adjust details (the builder could not open the image).
+
 ## What was built
 
 - **Consent framework**: per-purpose, unticked opt-ins; local consent records + `/api/consent` log; notice versioning that forces re-consent.
@@ -126,8 +195,8 @@ Started: 28 Nov 2026 (IST). Law referenced: Digital Personal Data Protection Act
 All on-page items carry a visible **[LEGAL REVIEW]** badge (`src/components/legal-review.js`; grep `LegalReview`).
 
 1. Entire Privacy Notice and Terms wording.
-2. Legal entity name, registration, registered address, jurisdiction city (placeholders).
-3. Grievance Officer name and response timelines (placeholder: 7 days acknowledge / 30 days resolve).
+2. Legal entity details (now filled: COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, Hyderabad) and jurisdiction clause: verify against MCA records.
+3. Grievance Officer name (placeholder) and response timelines (7 days acknowledge / 30 days resolve).
 4. Lawful basis per purpose — consent vs "legitimate use" s.7(a) for voluntarily sent enquiries.
 5. Retention periods (enquiries 24 months, rights requests 3 years, consent records ≥1 year after end, logs ≥1 year per Rules).
 6. Gemini tier and Google's retention/training terms; cross-border transfer statement (s.16).
@@ -140,7 +209,7 @@ All on-page items carry a visible **[LEGAL REVIEW]** badge (`src/components/lega
 
 - **O1 Durable consent store**: Vercel function logs expire quickly. Add Vercel Postgres/Neon or Upstash KV (encrypted, access-controlled) and write records from `api/consent.js`; keep ≥ the reviewed retention period.
 - **O2 Data-rights delivery**: set `DATA_RIGHTS_WEBHOOK_URL` (+ token) in Vercel env to a ticketing/mail automation; until then it falls back to the user's email app.
-- **O3 Appoint Grievance Officer**, fill placeholders in `src/lib/privacy-config.js` and `grievance-contact.js`; publish legal entity details.
+- **O3 Appoint Grievance Officer** and set the name in `GRIEVANCE_OFFICER` in `src/lib/privacy-config.js` (entity details are already filled).
 - **O4 Updates list**: no mailing tool exists; if one is added, honour the `updates` consent and include unsubscribe.
 - **O5 Processor DPAs** and confirm Gemini paid tier.
 - **O6 Durable rate limiting** (Vercel Firewall rule or KV) and Gemini budget alerts.

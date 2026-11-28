@@ -62,9 +62,9 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 ### Template A — Initial intimation to the Data Protection Board (without delay)
 
 > **To:** Data Protection Board of India — via the Board's online intimation form at https://dpbi.gov.in **[LEGAL REVIEW: confirm current channel]**
-> **Subject:** Intimation of personal data breach — Corevolvix [Legal entity name]
+> **Subject:** Intimation of personal data breach — Corevolvix / COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933)
 >
-> 1. **Data Fiduciary:** [Legal entity name], [registered address]; contact: [Grievance Officer name], info@corevolvix.com, [phone].
+> 1. **Data Fiduciary:** COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933), H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090; contact: [Grievance Officer name], info@corevolvix.com, [phone].
 > 2. **Description and nature of the breach:** [e.g. unauthorised access to the info@corevolvix.com mailbox].
 > 3. **Date/time we became aware:** [DD Mon YYYY, HH:MM IST].
 > 4. **Timing/duration of the breach:** [start – end, or "ongoing"].
@@ -101,7 +101,9 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 > **Questions:** Contact [Grievance Officer name], Grievance Officer, at info@corevolvix.com or [phone]. Please keep this email for your records.
 >
 > We are sorry this happened.
-> [Name], [Title], Corevolvix
+> [Name], [Title], COREVOLVIX PRIVATE LIMITED (Corevolvix)
+>
+> *(Send through the contact registered with us, e.g. the email address you used, in a form the person can keep. Rule 7(1)/(4).)*
 
 ## 7. Incident log template
 
@@ -121,6 +123,12 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 | Closed (date) | |
 
 Retain incident records for at least as long as counsel advises (suggest ≥ 3 years). **[LEGAL REVIEW]**
+
+## 7A. Additional rule references
+
+- Rule 6 (reasonable security safeguards): encryption/obfuscation, access control, logging and monitoring, backups, and retention of relevant logs for **one year**. Keep Vercel/Zoho/GitHub audit logs for at least that long (export them; Vercel retention is short). **[LEGAL REVIEW]**
+- Processor contracts must oblige processors to tell us promptly of any breach (Vercel, Google, Zoho DPAs).
+- A breach affecting any one person must be intimated; there is no minimum count or harm threshold.
 
 ## 8. After the incident
 

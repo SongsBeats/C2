@@ -3,7 +3,7 @@ import { PageHero } from "../../components/page-hero";
 import { LegalReview } from "../../components/legal-review";
 import { GrievanceContact } from "../../components/grievance-contact";
 import { siteUrl } from "../../lib/site-config";
-import { NOTICE_EFFECTIVE_DATE, PRIVACY_EMAIL } from "../../lib/privacy-config";
+import { LEGAL_ENTITY, NOTICE_EFFECTIVE_DATE, PRIVACY_EMAIL } from "../../lib/privacy-config";
 import "../../components/consent.css";
 
 export const metadata = {
@@ -39,7 +39,7 @@ export default function TermsPage() {
             <section id="use">
               <h2>Using this website</h2>
               <p>
-                This website gives general information about Corevolvix and its services. By using it you agree to these terms.
+                This website is operated by {LEGAL_ENTITY.name} (CIN {LEGAL_ENTITY.cin}), registered office: {LEGAL_ENTITY.registeredAddress} (&ldquo;Corevolvix&rdquo;). It gives general information about Corevolvix and its services. By using it you agree to these terms.
                 Do not misuse the site, attempt to disrupt it, or submit unlawful, harmful or misleading content, or personal
                 data about others without their permission.
               </p>
@@ -92,7 +92,7 @@ export default function TermsPage() {
 
             <section id="law">
               <h2>Governing law</h2>
-              <p>These terms are governed by the laws of India. Courts at [City], India have exclusive jurisdiction. <LegalReview note="Insert jurisdiction city" /></p>
+              <p>These terms are governed by the laws of India. Courts at {LEGAL_ENTITY.jurisdictionCity}, India have exclusive jurisdiction. <LegalReview note="Confirm jurisdiction (registered office is in Hyderabad, Telangana)" /></p>
             </section>
 
             <section id="contact">

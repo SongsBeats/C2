@@ -7,7 +7,7 @@ import { applyCors, clientIp, createRateLimiter, parseBody } from "./_lib/guard.
 
 const PURPOSES = new Set(["analytics", "marketing", "chatbot", "enquiry", "updates", "dataRights"]);
 const STATUSES = new Set(["granted", "denied", "withdrawn"]);
-const SOURCES = new Set(["consent-banner", "chatbot", "contact-form", "data-rights-form"]);
+const SOURCES = new Set(["consent-banner", "chatbot", "contact-form", "data-rights-form", "privacy-page"]);
 const allow = createRateLimiter(60, 60_000);
 
 export default async function handler(req, res) {

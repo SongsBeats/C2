@@ -3,8 +3,9 @@ import { PageHero } from "../../components/page-hero";
 import { LegalReview } from "../../components/legal-review";
 import { GrievanceContact } from "../../components/grievance-contact";
 import { ConsentSettingsButton } from "../../components/consent-banner";
+import { ConsentCentre } from "../../components/consent-centre";
 import { siteUrl } from "../../lib/site-config";
-import { DPB_URL, NOTICE_EFFECTIVE_DATE, NOTICE_VERSION, PRIVACY_EMAIL } from "../../lib/privacy-config";
+import { DPB_URL, LEGAL_ENTITY, MINIMUM_AGE, NOTICE_EFFECTIVE_DATE, NOTICE_VERSION, PRIVACY_EMAIL } from "../../lib/privacy-config";
 import "../../components/consent.css";
 
 export const metadata = {
@@ -23,6 +24,9 @@ const sections = [
   ["retention", "How long we keep data"],
   ["rights", "Your rights"],
   ["consent", "Consent and withdrawal"],
+  ["consent-centre", "Your consent settings"],
+  ["purpose", "Purpose limitation"],
+  ["consent-managers", "Consent Managers"],
   ["security", "Security"],
   ["children", "Children"],
   ["grievance", "Grievance officer"],
@@ -72,9 +76,10 @@ export default function PrivacyPage() {
             <section id="who-we-are">
               <h2>Who we are</h2>
               <p>
-                Corevolvix (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is the Data Fiduciary for personal data collected through
-                corevolvix.com. Legal entity name: [Registered legal name], registered office: [Address].{" "}
-                <LegalReview note="Insert registered legal entity name, CIN/registration and address" />
+                Corevolvix is operated by <strong>{LEGAL_ENTITY.name}</strong> (CIN {LEGAL_ENTITY.cin}; {LEGAL_ENTITY.roc}),
+                registered office: {LEGAL_ENTITY.registeredAddress}. We (&ldquo;Corevolvix&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)
+                are the Data Fiduciary for personal data collected through corevolvix.com.{" "}
+                <LegalReview note="Verify entity details against MCA master data / certificate of incorporation" />
               </p>
               <p>Contact for privacy questions: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.</p>
             </section>
@@ -180,6 +185,43 @@ export default function PrivacyPage() {
                 &ldquo;Withdraw chat consent&rdquo; link in the chat window, the unsubscribe link in any update email, or by
                 emailing <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
               </p>
+              <p>
+                Consent is never a condition for using the parts of this website that do not need your data. Refusing optional
+                purposes (analytics, marketing, service updates) has no effect on your access to the site. Withdrawing consent
+                stops the related processing going forward; processing already done remains lawful, and we will erase the data
+                collected under that consent unless the law requires us to keep it. Chat consent is needed to use the chat assistant,
+                and enquiry consent to answer your enquiry; if you withdraw them we can no longer provide that specific service.{" "}
+                <LegalReview note="s.6(4)-(6): confirm wording on consequences of withdrawal" />
+              </p>
+            </section>
+
+            <section id="consent-centre">
+              <h2>Your consent settings</h2>
+              <p>These are the choices recorded in this browser. You can withdraw any of them here with one click.</p>
+              <ConsentCentre />
+              <p>
+                Consent for service updates or an enquiry that you gave by email is not stored in your browser; to withdraw it,
+                use the <Link href="/data-rights/">data-rights form</Link> and choose &ldquo;Withdraw my consent&rdquo;.
+              </p>
+            </section>
+
+            <section id="purpose">
+              <h2>Purpose limitation</h2>
+              <p>
+                We use your personal data only for the purpose stated when we asked for it. We do not use chat messages, enquiries
+                or rights requests for advertising, profiling or any other purpose, and we do not track or monitor children
+                or target advertising at them. If we need to use data for a new purpose, we will ask for fresh consent first.
+              </p>
+            </section>
+
+            <section id="consent-managers">
+              <h2>Consent Managers</h2>
+              <p>
+                The DPDP Act allows you to give, manage, review and withdraw consent through a Consent Manager registered with the
+                Data Protection Board of India. Corevolvix will accept and act on consent decisions communicated through a
+                registered Consent Manager once such services are available to us. Until then, use the settings above.{" "}
+                <LegalReview note="Rule 4 / First Schedule: confirm approach to Consent Manager integration" />
+              </p>
             </section>
 
             <section id="security">
@@ -194,9 +236,13 @@ export default function PrivacyPage() {
             <section id="children">
               <h2>Children</h2>
               <p>
-                This website is intended for business users and is not directed at anyone under 18. We do not knowingly collect
-                children&apos;s personal data. If you believe a child has provided data, contact us and we will delete it.{" "}
-                <LegalReview note="Confirm approach under s.9 (verifiable parental consent)" />
+                This website is intended for business users and is not directed at anyone under {MINIMUM_AGE}. The chat assistant and
+                contact form ask you to confirm that you are {MINIMUM_AGE} or older, and we do not knowingly collect children&apos;s
+                personal data. We do not track or monitor children or direct advertising at them. We do not offer a
+                verifiable-parental-consent process because the services are not for children; if we learn that a child has
+                provided data, we will delete it. A parent or lawful guardian can contact us through the{" "}
+                <Link href="/data-rights/">data-rights form</Link>.{" "}
+                <LegalReview note="s.9: self-declaration is not verification. Confirm this 'not for children' position is acceptable, or add verifiable parental consent" />
               </p>
             </section>
 

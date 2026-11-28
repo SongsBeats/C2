@@ -4,8 +4,9 @@ import { useState, useRef, useEffect } from "react";
 import { X, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { RobotMascotIcon } from "./chatbot-icons";
-import { NOTICE_VERSION } from "../lib/privacy-config";
+import { StarMascotIcon } from "./chatbot-icons";
+import { MINIMUM_AGE, NOTICE_VERSION } from "../lib/privacy-config";
+import { ConsentNotice } from "./consent-notice";
 import { getConsentId, hasConsent, recordConsent } from "../lib/consent";
 import { useConsentSnapshot } from "../lib/use-consent";
 import "./chatbot.css";
@@ -20,6 +21,7 @@ export function Chatbot() {
   const consentSnapshot = useConsentSnapshot();
   const chatConsent = consentSnapshot !== null && hasConsent("chatbot");
   const [consentTicked, setConsentTicked] = useState(false);
+  const [ageTicked, setAgeTicked] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -38,13 +40,14 @@ export function Chatbot() {
   }, [isOpen, chatConsent]);
 
   const grantChatConsent = () => {
-    if (!consentTicked) return;
+    if (!consentTicked || !ageTicked) return;
     recordConsent("chatbot", "granted", "chatbot");
   };
 
   const withdrawChatConsent = () => {
     recordConsent("chatbot", "withdrawn", "chatbot");
     setConsentTicked(false);
+    setAgeTicked(false);
     setMessages([]);
     setInput("");
   };
@@ -73,6 +76,7 @@ export function Chatbot() {
           consent: {
             purpose: "chatbot",
             granted: true,
+            adult: true,
             noticeVersion: NOTICE_VERSION,
             consentId: getConsentId(),
           },
@@ -123,7 +127,7 @@ export function Chatbot() {
         aria-expanded={isOpen}
       >
         <div className="chatbot-button-icon">
-          {isOpen ? <X size={28} strokeWidth={2.5} /> : <RobotMascotIcon size={30} />}
+          {isOpen ? <X size={28} strokeWidth={2.5} /> : <StarMascotIcon size={40} />}
         </div>
       </button>
 
@@ -181,6 +185,13 @@ export function Chatbot() {
                 </p>
                 {!chatConsent && (
                   <div className="chatbot-consent">
+                    <ConsentNotice
+                      compact
+                      data="the messages you type (no account or contact details are requested)"
+                      purpose="to generate answers about Corevolvix with Google's Gemini AI"
+                      recipients="Google (Gemini API), possibly outside India; we do not store transcripts"
+                      retention="not stored by us; Google's own retention applies"
+                    />
                     <label className="consent-check">
                       <input
                         type="checkbox"
@@ -193,10 +204,18 @@ export function Chatbot() {
                         <Link href="/privacy/#chatbot">Privacy Notice</Link>.
                       </span>
                     </label>
+                    <label className="consent-check" style={{ marginTop: 10 }}>
+                      <input
+                        type="checkbox"
+                        checked={ageTicked}
+                        onChange={(e) => setAgeTicked(e.target.checked)}
+                      />
+                      <span>I confirm that I am {MINIMUM_AGE} years of age or older.</span>
+                    </label>
                     <button
                       type="button"
                       className="consent-button"
-                      disabled={!consentTicked}
+                      disabled={!consentTicked || !ageTicked}
                       onClick={grantChatConsent}
                     >
                       Start chat

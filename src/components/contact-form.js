@@ -4,6 +4,8 @@ import { ArrowRight, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { recordConsent } from "../lib/consent";
+import { MINIMUM_AGE } from "../lib/privacy-config";
+import { ConsentNotice } from "./consent-notice";
 import "./consent.css";
 
 export function ContactForm() {
@@ -26,6 +28,7 @@ export function ContactForm() {
       "",
       String(data.get("message")),
       "",
+      `Confirmed age ${MINIMUM_AGE}+: yes`,
       `Consent - respond to enquiry: yes`,
       `Consent - service updates: ${data.get("consent-updates") === "on" ? "yes" : "no"}`,
     ].join("\n");
@@ -74,12 +77,22 @@ export function ContactForm() {
       </label>
       <fieldset className="consent-fieldset">
         <legend>Your consent</legend>
+        <ConsentNotice
+          data="name, work email, company, role (optional), area of interest and your message"
+          purpose="to reply to your enquiry. Updates are sent only if you tick the optional box below"
+          recipients="our mailbox provider (Zoho Mail) and your own email provider; not sold or shared for advertising"
+          retention="up to 24 months after our last contact"
+        />
         <label className="consent-check">
           <input name="consent-enquiry" type="checkbox" required />
           <span>
             I agree that Corevolvix may use the details above to respond to my enquiry, as described in the{" "}
             <Link href="/privacy/">Privacy Notice</Link>. (Required)
           </span>
+        </label>
+        <label className="consent-check">
+          <input name="consent-age" type="checkbox" required />
+          <span>I confirm that I am {MINIMUM_AGE} years of age or older. (Required)</span>
         </label>
         <label className="consent-check">
           <input name="consent-updates" type="checkbox" />

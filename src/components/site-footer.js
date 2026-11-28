@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services, navigation } from "../lib/site-data";
-import { GRIEVANCE_OFFICER } from "../lib/privacy-config";
+import { GRIEVANCE_OFFICER, LEGAL_ENTITY } from "../lib/privacy-config";
 import { ConsentSettingsButton } from "./consent-banner";
 
 export function SiteFooter() {
@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="footer-links"><h2>Privacy &amp; legal</h2><Link href="/privacy/">Privacy Notice</Link><Link href="/terms/">Terms of Use</Link><Link href="/data-rights/">Your data rights</Link><Link href="/privacy/#grievance">Grievance officer</Link><ConsentSettingsButton className="footer-legal-button" /></div>
         <div className="footer-links"><h2>Capabilities</h2>{services.map((service) => <Link key={service.slug} href={`/services/#${service.slug}`}>{service.title}</Link>)}</div>
       </div>
-      <div className="container footer-bottom"><p>© {new Date().getFullYear()} Corevolvix. All rights reserved.</p><p>Smart Evolution for a Digital World</p></div>
+      <div className="container footer-bottom"><p>© {new Date().getFullYear()} {LEGAL_ENTITY.name} (CIN {LEGAL_ENTITY.cin}). All rights reserved.</p><p>Smart Evolution for a Digital World</p></div>
     </footer>
   );
 }

@@ -81,7 +81,7 @@ export default async function handler(req, res) {
 
     // DPDP: refuse to forward anything to Google Gemini without a consent flag
     // for the "chatbot" purpose under the current notice version.
-    if (!consent || consent.granted !== true || consent.purpose !== 'chatbot' || consent.noticeVersion !== NOTICE_VERSION) {
+    if (!consent || consent.granted !== true || consent.purpose !== 'chatbot' || consent.adult !== true || consent.noticeVersion !== NOTICE_VERSION) {
       return res.status(403).json({
         error: 'Please agree to the chat privacy terms before sending a message.',
         consentRequired: true,
