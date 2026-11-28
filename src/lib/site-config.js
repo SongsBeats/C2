@@ -7,6 +7,9 @@ export const SITE_PATHS = [
   "/industries/",
   "/about/",
   "/contact/",
+  "/privacy/",
+  "/terms/",
+  "/data-rights/",
 ];
 
 export function siteUrl(path) {
