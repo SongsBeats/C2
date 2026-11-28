@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { X, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { StarMascotIcon } from "./chatbot-icons";
+import { BotMascotIcon } from "./chatbot-icons";
 import { MINIMUM_AGE, NOTICE_VERSION } from "../lib/privacy-config";
 import { ConsentNotice } from "./consent-notice";
 import { getConsentId, hasConsent, recordConsent } from "../lib/consent";
@@ -127,7 +127,7 @@ export function Chatbot() {
         aria-expanded={isOpen}
       >
         <div className="chatbot-button-icon">
-          {isOpen ? <X size={28} strokeWidth={2.5} /> : <StarMascotIcon size={40} />}
+          {isOpen ? <X size={22} strokeWidth={2.4} /> : <BotMascotIcon size={56} />}
         </div>
       </button>
 

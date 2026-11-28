@@ -14,7 +14,7 @@ export const LEGAL_ENTITY = {
   cin: "U62020TS2025PTC204933",
   roc: "Registrar of Companies, Hyderabad",
   incorporated: "9 October 2025",
-  registeredAddress: "H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090, India",
+  registeredAddress: "H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090",
   jurisdictionCity: "Hyderabad, Telangana",
 };
 
@@ -27,7 +27,7 @@ export const GRIEVANCE_OFFICER = {
   name: "[Grievance Officer name — to be appointed]",
   title: "Grievance Officer, Corevolvix",
   email: PRIVACY_EMAIL,
-  postalAddress: "COREVOLVIX PRIVATE LIMITED, H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090, India",
+  postalAddress: "COREVOLVIX PRIVATE LIMITED, H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090",
   responseTime: "We aim to acknowledge within 7 days and resolve within 30 days (the DPDP Rules allow at most 90 days).",
 };
 

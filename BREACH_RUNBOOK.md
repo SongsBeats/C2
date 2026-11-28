@@ -64,7 +64,7 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 > **To:** Data Protection Board of India — via the Board's online intimation form at https://dpbi.gov.in **[LEGAL REVIEW: confirm current channel]**
 > **Subject:** Intimation of personal data breach — Corevolvix / COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933)
 >
-> 1. **Data Fiduciary:** COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933), H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090; contact: [Grievance Officer name], info@corevolvix.com, [phone].
+> 1. **Data Fiduciary:** COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933), H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090; contact: [Grievance Officer name], info@corevolvix.com, [phone].
 > 2. **Description and nature of the breach:** [e.g. unauthorised access to the info@corevolvix.com mailbox].
 > 3. **Date/time we became aware:** [DD Mon YYYY, HH:MM IST].
 > 4. **Timing/duration of the breach:** [start – end, or "ongoing"].

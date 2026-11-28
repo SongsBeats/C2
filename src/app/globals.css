@@ -10,6 +10,10 @@
   --surface: #f4f7fc;
   --blue-pale: #e8f4fa;
   --white: #ffffff;
+  --bot-sphere-mid: #f3f7fb;
+  --bot-sphere-shade: #d4e0ec;
+  --bot-rim-cyan: #5EC8F0;
+  --bot-eye-glow: #8fd4f5;
   --container: 1240px;
   --header-height: 86px;
   --ease: cubic-bezier(.22,1,.36,1);

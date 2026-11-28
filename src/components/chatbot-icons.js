@@ -1,10 +1,7 @@
-// Corevolvix star mascot: a soft, puffy five-point star character with a
-// brand-blue gradient body, navy eyes, blush, a small smile and a gold scarf.
-// Animations (bob, wobble, blink, glance) live in chatbot.css and are disabled
-// under prefers-reduced-motion.
-const STAR = "M50.0 18.0 L61.2 38.6 L84.2 42.9 L68.1 59.9 L71.2 83.1 L50.0 73.0 L28.8 83.1 L31.9 59.9 L15.8 42.9 L38.8 38.6Z";
-
-export function StarMascotIcon({ size = 24, className = "" }) {
+// Corevolvix chat launcher: a glossy white sphere with a navy visor,
+// brand-blue rim glow and two glowing oval eyes. Animations (blink,
+// glance) live in chatbot.css and stop under prefers-reduced-motion.
+export function BotMascotIcon({ size = 56, className = "" }) {
   return (
     <svg
       width={size}
@@ -12,53 +9,83 @@ export function StarMascotIcon({ size = 24, className = "" }) {
       viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`star-mascot ${className}`}
+      className={`bot-mascot ${className}`}
       aria-hidden="true"
       focusable="false"
     >
       <defs>
-        <linearGradient id="star-body" x1="20%" y1="0%" x2="80%" y2="100%">
-          <stop offset="0%" stopColor="#0280C6" />
-          <stop offset="100%" stopColor="#1F41AB" />
-        </linearGradient>
-        <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6" />
-          <stop offset="65%" stopColor="#ffffff" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        <radialGradient id="cvx-bot-sphere" cx="36%" cy="28%" r="74%">
+          <stop offset="0%" stopColor="var(--white, #ffffff)" />
+          <stop offset="55%" stopColor="var(--bot-sphere-mid, #f3f7fb)" />
+          <stop offset="100%" stopColor="var(--bot-sphere-shade, #d4e0ec)" />
         </radialGradient>
+        <linearGradient id="cvx-bot-rim" x1="8%" y1="8%" x2="95%" y2="96%">
+          <stop offset="0%" stopColor="var(--heading-color, #1F41AB)" />
+          <stop offset="40%" stopColor="var(--blue, #0280C6)" />
+          <stop offset="70%" stopColor="var(--bot-rim-cyan, #5EC8F0)" />
+          <stop offset="100%" stopColor="var(--heading-color, #1F41AB)" />
+        </linearGradient>
+        <clipPath id="cvx-bot-sphere-clip">
+          <circle cx="50" cy="48" r="38" />
+        </clipPath>
+        <filter id="cvx-bot-rim-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="cvx-bot-eye-glow" x="-90%" y="-90%" width="280%" height="280%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      <g className="star-body">
-        {/* Soft ground shadow */}
-        <ellipse cx="50" cy="93" rx="22" ry="3.2" fill="#0F1E4A" opacity="0.14" className="star-shadow" />
+      <ellipse className="bot-ground-shadow" cx="50" cy="93" rx="24" ry="3.4" fill="var(--ink, #0F1E4A)" opacity="0.14" />
 
-        {/* Puffy body: thick rounded stroke gives the soft 3D silhouette */}
-        <path d={STAR} fill="url(#star-body)" stroke="url(#star-body)" strokeWidth="12" strokeLinejoin="round" />
-        {/* Soft highlight shading */}
-        <ellipse cx="41" cy="36" rx="17" ry="11" fill="url(#star-glow)" transform="rotate(-28 41 36)" />
-        <ellipse cx="33" cy="30" rx="4.5" ry="2.2" fill="#ffffff" opacity="0.55" transform="rotate(-40 33 30)" />
+      <circle cx="50" cy="48" r="38" fill="url(#cvx-bot-sphere)" />
+      {/* Soft sheen, clipped to the forehead so it never sits on the visor */}
+      <g clipPath="url(#cvx-bot-sphere-clip)">
+        <ellipse cx="38" cy="26" rx="16" ry="9" fill="var(--white, #ffffff)" opacity="0.85" />
+        <ellipse cx="64" cy="68" rx="15" ry="10" fill="var(--ink, #0F1E4A)" opacity="0.04" />
+      </g>
 
-        {/* Gold scarf: rounded band across the lower body with a small tail */}
-        <path d="M27 67 Q50 77 73 67" stroke="#F5B942" strokeWidth="10" strokeLinecap="round" fill="none" />
-        <path d="M27 64.5 Q50 74.5 73 64.5" stroke="#ffffff" strokeOpacity="0.4" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-        <path d="M60 73 L70 71 L73 86 Q66.500 89.500 61.500 85 Z" fill="#F5B942" />
-        <path d="M61 79.500 L71.500 77.500" stroke="#0280C6" strokeOpacity="0.35" strokeWidth="1.4" strokeLinecap="round" />
+      {/* Glowing visor rim — brand blues and a touch of cyan, no magenta */}
+      <rect
+        x="20"
+        y="32"
+        width="60"
+        height="36"
+        rx="18"
+        fill="none"
+        stroke="url(#cvx-bot-rim)"
+        strokeWidth="5.2"
+        filter="url(#cvx-bot-rim-glow)"
+      />
 
-        {/* Face */}
-        <g className="star-face">
-          <g className="star-eyes">
-            <g className="star-eye star-eye-left">
-              <ellipse cx="40" cy="51" rx="4.6" ry="5.6" fill="#0F1E4A" />
-              <circle cx="41.7" cy="48.8" r="1.7" fill="#ffffff" />
-            </g>
-            <g className="star-eye star-eye-right">
-              <ellipse cx="60" cy="51" rx="4.6" ry="5.6" fill="#0F1E4A" />
-              <circle cx="61.7" cy="48.8" r="1.7" fill="#ffffff" />
-            </g>
-          </g>
-          <ellipse cx="31.5" cy="59" rx="4.4" ry="2.8" fill="#FF8FA8" opacity="0.6" />
-          <ellipse cx="68.5" cy="59" rx="4.4" ry="2.8" fill="#FF8FA8" opacity="0.6" />
-          <path d="M45 60.5 Q50 65 55 60.5" stroke="#0F1E4A" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      <rect x="22.5" y="34.5" width="55" height="31" rx="15.5" fill="var(--ink, #0F1E4A)" />
+
+      {/* Small glass glint on the upper-left of the visor */}
+      <path
+        d="M27.5 39.5 Q34 36.2 42 38.2"
+        stroke="var(--white, #ffffff)"
+        strokeOpacity="0.55"
+        strokeWidth="2"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      <g className="bot-eyes">
+        <g className="bot-eye bot-eye-left">
+          <ellipse cx="39" cy="50" rx="7.4" ry="8.8" fill="var(--bot-eye-glow, #8fd4f5)" opacity="0.7" filter="url(#cvx-bot-eye-glow)" />
+          <ellipse cx="39" cy="50" rx="5.4" ry="7" fill="var(--white, #ffffff)" />
+        </g>
+        <g className="bot-eye bot-eye-right">
+          <ellipse cx="61" cy="50" rx="7.4" ry="8.8" fill="var(--bot-eye-glow, #8fd4f5)" opacity="0.7" filter="url(#cvx-bot-eye-glow)" />
+          <ellipse cx="61" cy="50" rx="5.4" ry="7" fill="var(--white, #ffffff)" />
         </g>
       </g>
     </svg>

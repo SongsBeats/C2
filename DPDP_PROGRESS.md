@@ -115,7 +115,7 @@ Started: 28 Nov 2026 (IST). Law referenced: Digital Personal Data Protection Act
 | # | Decision | Why |
 | --- | --- | --- |
 | D25 | Launcher icon replaced: robot -> soft puffy five-point **star mascot** (`StarMascotIcon` in `src/components/chatbot-icons.js`): brand-blue gradient body, soft highlight, navy #0F1E4A eyes, small blush, smile, gold #F5B942 scarf. Idle bob/wobble, blink, glancing eyes in `chatbot.css`; all disabled under `prefers-reduced-motion`. Launcher button is now a light surface (white to #e8f4fa) so the blue star reads; it turns brand-blue with an X when open. CE logo avatars inside the chat are unchanged. Icon 40px in a 56px button (52px mobile). | Matches the user's reference style, recoloured to the site. **Note:** the sub-agent could not open the reference image (private file) and built from the written description; parent should compare against the reference |
-| D26 | Legal entity filled in one place, `LEGAL_ENTITY` in `src/lib/privacy-config.js`: COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, ROC Hyderabad, inc. 9 Oct 2025, H No: 177, Devender Nagar, Bachupalli (V), Kukatpally, Hyderabad, Telangana 500090. Used in Privacy Notice, Terms (+ jurisdiction Hyderabad, Telangana), grievance card, footer, breach runbook templates. Contact stays info@corevolvix.com (no email on MCA record). Grievance Officer name is still a placeholder. | Confirmed by the owner. The earlier-pasted COREVO PRIVATE LIMITED (Delhi) details were **not** used anywhere |
+| D26 | Legal entity filled in one place, `LEGAL_ENTITY` in `src/lib/privacy-config.js`: COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, ROC Hyderabad, inc. 9 Oct 2025, H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090. Used in Privacy Notice, Terms (+ jurisdiction Hyderabad, Telangana), grievance card, footer, breach runbook templates. Contact stays info@corevolvix.com (no email on MCA record). Grievance Officer name is still a placeholder. | Confirmed by the owner. The earlier-pasted COREVO PRIVATE LIMITED (Delhi) details were **not** used anywhere |
 | D27 | **Verify MCA master data:** aggregator sites list NIC description "AIR TRANSPORT" for code 62. NIC 62 is computer programming, consultancy and related activities, so this is almost certainly an aggregator mislabel. The owner should check the official MCA master data / incorporation documents | Entity details are published on the site |
 | D28 | `NOTICE_VERSION` bumped to `2026-11-28.2` | Notice and consent texts changed materially, so earlier consents are invalid and everyone is asked again |
 | D29 | New `ConsentNotice` block shown with every consent request (chat, contact form, data-rights form): itemised data, purpose, recipients, retention, how to withdraw, rights/Board complaint, contact | Rule 3 / s.5: notice must accompany the consent request, itemised, plain language |
@@ -177,6 +177,14 @@ Status: Done = implemented in code/docs; Partial = implemented but needs process
 - **O13** Confirm entity details and the NIC activity text against MCA master data (D27).
 - **O14** Decide on children: keep "adults only" self-declaration or add verifiable parental consent.
 - **O15** Compare the star icon with the reference image and adjust details (the builder could not open the image).
+
+
+### Icon and address follow-up (28 Nov 2026, later)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D35 | Replaced the star launcher with a glossy white sphere mascot (`BotMascotIcon`): navy #0F1E4A visor (no black), brand-blue / cyan rim glow (no magenta), two glowing white oval eyes that blink and glance; reduced-motion fallback. The sphere is the 56px (52px mobile) button; CE avatars inside the chat are unchanged. | Matches the user's reference image, recoloured to the Corevolvix palette |
+| D36 | Registered address updated in `LEGAL_ENTITY.registeredAddress` (and grievance postal address, runbook template, progress log) to: H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090 | Owner-supplied registered address; "Hyd" abbreviation dropped as redundant with Hyderabad |
 
 ## What was built
 
