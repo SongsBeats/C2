@@ -1,0 +1,83 @@
+/* Consent banner, consent checkboxes and legal pages — Corevolvix palette only. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.consent-banner { position: fixed; z-index: 1100; left: 24px; bottom: 24px; width: min(440px, calc(100% - 48px)); padding: 22px 22px 20px; background: #ffffff; color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 8px; box-shadow: 0 12px 36px rgba(15, 30, 74, .18); animation: consent-in .32s var(--ease); }
+.consent-banner-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.consent-banner h2 { font-size: 18px; letter-spacing: -.02em; margin: 0; }
+.consent-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--blue); background: var(--blue-pale); }
+.consent-close { margin-left: auto; display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 5px; background: #ffffff; color: var(--muted); cursor: pointer; }
+.consent-close:hover { color: var(--blue); }
+.consent-banner > p { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 16px; }
+.consent-banner a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.consent-options { border: 0; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.consent-option { display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.consent-option strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+.consent-option input, .consent-check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); flex-shrink: 0; }
+/* Accept and reject share identical styling so neither is more prominent. */
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.consent-button { min-height: 44px; padding: 10px 14px; border: 1px solid var(--blue); border-radius: 5px; background: var(--blue); color: #ffffff; font-size: 13px; font-weight: 650; cursor: pointer; transition: background .25s var(--ease); }
+.consent-button:hover { background: var(--blue-dark); }
+.consent-button-outline { grid-column: span 2; background: #ffffff; color: var(--blue); }
+.consent-button-outline:hover { background: var(--blue-pale); }
+@keyframes consent-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Consent checkboxes inside forms */
+.consent-check { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 12px !important; font-weight: 500 !important; font-size: 12.5px !important; line-height: 1.55; color: var(--muted); }
+.consent-check a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.contact-form .consent-check input { width: 18px; padding: 0; }
+.consent-fieldset { border: 0; padding: 0; margin: 4px 0 18px; }
+.consent-fieldset legend { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.form-error { color: #1F41AB; font-size: 12px; font-weight: 600; margin-top: 12px; }
+
+/* Legal pages */
+.legal-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 80px; align-items: start; }
+.legal-toc { position: sticky; top: calc(var(--header-height) + 24px); display: flex; flex-direction: column; gap: 9px; padding-left: 16px; border-left: 2px solid var(--line); font-size: 12px; }
+.legal-toc a { color: var(--muted); }
+.legal-toc a:hover { color: var(--blue); }
+.legal-body { max-width: 780px; }
+.legal-body section { scroll-margin-top: calc(var(--header-height) + 20px); padding-bottom: 34px; margin-bottom: 34px; border-bottom: 1px solid var(--line); }
+.legal-body section:last-child { border-bottom: 0; }
+.legal-body h2 { font-size: clamp(24px, 2.2vw, 30px); color: var(--heading-color); margin-bottom: 16px; }
+.legal-body h3 { font-size: 17px; margin: 22px 0 10px; }
+.legal-body p, .legal-body li { color: var(--muted); font-size: 14.5px; }
+.legal-body ul { padding-left: 20px; margin: 0 0 18px; }
+.legal-body li { margin-bottom: 8px; }
+.legal-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.legal-table-wrap { overflow-x: auto; margin-bottom: 18px; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 11px 12px; border: 1px solid var(--line); color: var(--muted); }
+.legal-table th { background: var(--surface); color: var(--ink); font-weight: 650; }
+.legal-review { display: inline-block; margin: 0 6px 6px 0; padding: 2px 8px; border-radius: 4px; background: #fdf3da; border: 1px solid #F5B942; color: #0F1E4A; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+.legal-meta { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.grievance-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; margin-bottom: 18px; }
+.grievance-card p { margin-bottom: 6px; }
+.data-rights-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: start; }
+
+/* Footer legal links and grievance contact */
+.footer-legal-button { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; text-align: left; }
+.footer-legal-button:hover { color: var(--blue); }
+.footer-brand > .footer-grievance, .footer-grievance { font-size: 12px; color: var(--muted); margin: 14px 0 0; max-width: 330px; }
+.footer-grievance a { color: var(--blue); }
+
+/* Chatbot consent gate */
+.chatbot-consent { margin-top: 14px; padding: 14px; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; text-align: left; }
+.chatbot-consent .consent-check { font-size: 12px !important; }
+.chatbot-consent .consent-button { width: 100%; margin-top: 12px; }
+.consent-button:disabled { opacity: .5; cursor: not-allowed; }
+.chatbot-consent-note { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+.chatbot-withdraw { margin-top: 6px; padding: 0; border: 0; background: none; color: #e3f0f8; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .legal-layout, .data-rights-grid { grid-template-columns: 1fr; gap: 40px; }
+  .legal-toc { position: static; }
+}
+@media (max-width: 650px) {
+  .consent-banner { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; }
+  .consent-actions { grid-template-columns: 1fr; }
+  .consent-button-outline { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner { animation: none; }
+}
+.legal-inline-button { padding: 0; border: 0; background: none; font: inherit; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.contact-form textarea::placeholder { color: var(--muted); font-weight: 400; opacity: .8; }

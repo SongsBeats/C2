@@ -1,7 +1,10 @@
 "use client";
 
 import { ArrowRight, MailCheck } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { recordConsent } from "../lib/consent";
+import "./consent.css";
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -9,6 +12,10 @@ export function ContactForm() {
   function handleSubmit(event) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    // DPDP: record each purpose separately. Enquiry consent is required (native
+    // validation blocks submit otherwise); updates consent is optional.
+    recordConsent("enquiry", "granted", "contact-form");
+    if (data.get("consent-updates") === "on") recordConsent("updates", "granted", "contact-form");
     const subject = `Website enquiry from ${data.get("name")}`;
     const body = [
       `Name: ${data.get("name")}`,
@@ -18,6 +25,9 @@ export function ContactForm() {
       `Area of interest: ${data.get("interest")}`,
       "",
       String(data.get("message")),
+      "",
+      `Consent - respond to enquiry: yes`,
+      `Consent - service updates: ${data.get("consent-updates") === "on" ? "yes" : "no"}`,
     ].join("\n");
 
     setSubmitted(true);
@@ -62,6 +72,20 @@ export function ContactForm() {
         <span>How can we help?</span>
         <textarea name="message" rows={6} required />
       </label>
+      <fieldset className="consent-fieldset">
+        <legend>Your consent</legend>
+        <label className="consent-check">
+          <input name="consent-enquiry" type="checkbox" required />
+          <span>
+            I agree that Corevolvix may use the details above to respond to my enquiry, as described in the{" "}
+            <Link href="/privacy/">Privacy Notice</Link>. (Required)
+          </span>
+        </label>
+        <label className="consent-check">
+          <input name="consent-updates" type="checkbox" />
+          <span>I would like to receive occasional emails about Corevolvix services and insights. (Optional — withdraw any time)</span>
+        </label>
+      </fieldset>
       <div className="form-submit">
         <button type="submit" className="button">
           Send enquiry <ArrowRight size={18} aria-hidden="true" />

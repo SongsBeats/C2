@@ -3,14 +3,23 @@
 import { useState, useRef, useEffect } from "react";
 import { X, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { RobotMascotIcon } from "./chatbot-icons";
+import { NOTICE_VERSION } from "../lib/privacy-config";
+import { getConsentId, hasConsent, recordConsent } from "../lib/consent";
+import { useConsentSnapshot } from "../lib/use-consent";
 import "./chatbot.css";
+import "./consent.css";
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  // DPDP: messages are sent to Google Gemini only after explicit, unticked-by-default consent.
+  const consentSnapshot = useConsentSnapshot();
+  const chatConsent = consentSnapshot !== null && hasConsent("chatbot");
+  const [consentTicked, setConsentTicked] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -23,15 +32,27 @@ export function Chatbot() {
   }, [messages]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
+    if (isOpen && chatConsent && inputRef.current) {
       inputRef.current.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, chatConsent]);
+
+  const grantChatConsent = () => {
+    if (!consentTicked) return;
+    recordConsent("chatbot", "granted", "chatbot");
+  };
+
+  const withdrawChatConsent = () => {
+    recordConsent("chatbot", "withdrawn", "chatbot");
+    setConsentTicked(false);
+    setMessages([]);
+    setInput("");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || !chatConsent || !hasConsent("chatbot")) return;
 
     const userMessage = input.trim();
     setInput("");
@@ -49,6 +70,12 @@ export function Chatbot() {
         },
         body: JSON.stringify({
           messages: newMessages,
+          consent: {
+            purpose: "chatbot",
+            granted: true,
+            noticeVersion: NOTICE_VERSION,
+            consentId: getConsentId(),
+          },
         }),
       });
 
@@ -117,6 +144,11 @@ export function Chatbot() {
               <div>
                 <h3>Chat with Corevolvix</h3>
                 <p>Ask about our services and expertise</p>
+                {chatConsent && (
+                  <button type="button" className="chatbot-withdraw" onClick={withdrawChatConsent}>
+                    Withdraw chat consent
+                  </button>
+                )}
               </div>
             </div>
             <button
@@ -140,13 +172,40 @@ export function Chatbot() {
                   />
                 </div>
                 <p>
-                  Hello! I can help you learn about Corevolvix's services,
+                  Hello! I can help you learn about Corevolvix&apos;s services,
                   industries we serve, and how we can support your organization.
                 </p>
                 <p className="chatbot-contact">
                   For detailed discussions, email{" "}
                   <a href="mailto:info@corevolvix.com">info@corevolvix.com</a>
                 </p>
+                {!chatConsent && (
+                  <div className="chatbot-consent">
+                    <label className="consent-check">
+                      <input
+                        type="checkbox"
+                        checked={consentTicked}
+                        onChange={(e) => setConsentTicked(e.target.checked)}
+                      />
+                      <span>
+                        I agree that the messages I type here will be sent to Google&apos;s Gemini API
+                        (which may process them outside India) so the assistant can reply, as described in the{" "}
+                        <Link href="/privacy/#chatbot">Privacy Notice</Link>.
+                      </span>
+                    </label>
+                    <button
+                      type="button"
+                      className="consent-button"
+                      disabled={!consentTicked}
+                      onClick={grantChatConsent}
+                    >
+                      Start chat
+                    </button>
+                    <p className="chatbot-consent-note">
+                      Please don&apos;t share personal or confidential details in chat. You can withdraw consent at any time.
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 
@@ -194,18 +253,18 @@ export function Chatbot() {
               ref={inputRef}
               type="text"
               className="chatbot-input"
-              placeholder="Ask about our services..."
+              placeholder={chatConsent ? "Ask about our services..." : "Agree above to start chatting"}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               maxLength={500}
-              disabled={isLoading}
+              disabled={isLoading || !chatConsent}
               aria-label="Chat message"
             />
             <button
               type="submit"
               className="chatbot-send"
-              disabled={!input.trim() || isLoading}
+              disabled={!input.trim() || isLoading || !chatConsent}
               aria-label="Send message"
             >
               <Send size={20} />
