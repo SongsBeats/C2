@@ -1,13 +1,13 @@
 // Vercel Serverless Function for Corevolvix AI Chatbot
 // This runs on Vercel even with static export enabled
+import { NOTICE_VERSION } from "../src/lib/privacy-config.js";
+import { applyCors, clientIp, createRateLimiter, parseBody } from "./_lib/guard.js";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 
-// Rate limiting: simple in-memory store (resets on cold starts)
-const requestCounts = new Map();
-const RATE_LIMIT = 20; // requests per minute per IP
-const RATE_WINDOW = 60000; // 1 minute
+// Rate limiting: best-effort in-memory store (resets on cold starts, per instance)
+const allowRequest = createRateLimiter(20, 60000); // 20 requests per minute per IP
 
 const SYSTEM_PROMPT = `You are a helpful assistant for Corevolvix, a business and technology consulting firm. Answer questions about Corevolvix concisely and in a friendly manner.
 
@@ -51,39 +51,16 @@ INSTRUCTIONS:
 - If asked about topics unrelated to Corevolvix's business, politely decline and offer to answer questions about Corevolvix's services
 - Keep responses under 150 words when possible`;
 
-function checkRateLimit(ip) {
-  const now = Date.now();
-  const userRequests = requestCounts.get(ip) || [];
-  
-  // Remove old requests outside the window
-  const recentRequests = userRequests.filter(time => now - time < RATE_WINDOW);
-  
-  if (recentRequests.length >= RATE_LIMIT) {
-    return false;
-  }
-  
-  recentRequests.push(now);
-  requestCounts.set(ip, recentRequests);
-  return true;
-}
-
 export default async function handler(req, res) {
-  // CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
+  // CORS: same-site origins only (was "*")
+  if (!applyCors(req, res)) return;
   
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
   
   // Rate limiting
-  const ip = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'unknown';
-  if (!checkRateLimit(ip)) {
+  if (!allowRequest(clientIp(req))) {
     return res.status(429).json({ 
       error: 'Too many requests. Please try again in a minute.',
       contact: 'For immediate assistance, email info@corevolvix.com'
@@ -99,8 +76,19 @@ export default async function handler(req, res) {
   }
   
   try {
-    const { messages } = req.body;
-    
+    const body = parseBody(req) || {};
+    const { messages, consent } = body;
+
+    // DPDP: refuse to forward anything to Google Gemini without a consent flag
+    // for the "chatbot" purpose under the current notice version.
+    if (!consent || consent.granted !== true || consent.purpose !== 'chatbot' || consent.noticeVersion !== NOTICE_VERSION) {
+      return res.status(403).json({
+        error: 'Please agree to the chat privacy terms before sending a message.',
+        consentRequired: true,
+        contact: 'info@corevolvix.com'
+      });
+    }
+
     if (!messages || !Array.isArray(messages)) {
       return res.status(400).json({ error: 'Invalid request format' });
     }
@@ -111,7 +99,7 @@ export default async function handler(req, res) {
     
     const validMessages = messages
       .slice(-MAX_HISTORY)
-      .filter(msg => msg.role && msg.content)
+      .filter(msg => msg && (msg.role === 'user' || msg.role === 'assistant') && typeof msg.content === 'string' && msg.content.trim())
       .map(msg => ({
         role: msg.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: msg.content.substring(0, MAX_MESSAGE_LENGTH) }]
@@ -136,17 +124,19 @@ export default async function handler(req, res) {
     };
     
     // Call Gemini API
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+    // Key goes in a header, not the URL, so it never appears in request logs.
+    const response = await fetch(GEMINI_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'x-goog-api-key': GEMINI_API_KEY,
       },
       body: JSON.stringify(payload)
     });
     
     if (!response.ok) {
-      const errorData = await response.text();
-      console.error('Gemini API error:', response.status, errorData);
+      // Log the status only: the error body can echo user message content.
+      console.error('Gemini API error:', response.status);
       
       return res.status(503).json({ 
         error: 'Unable to process your message right now.',
@@ -172,7 +162,7 @@ export default async function handler(req, res) {
     });
     
   } catch (error) {
-    console.error('Chat API error:', error);
+    console.error('Chat API error:', error?.name || 'Error');
     return res.status(500).json({ 
       error: 'An error occurred processing your message.',
       contact: 'Please email us at info@corevolvix.com'
