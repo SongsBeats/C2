@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { PageHero } from "../../components/page-hero";
-import { LegalReview } from "../../components/legal-review";
 import { GrievanceContact } from "../../components/grievance-contact";
 import { ConsentSettingsButton } from "../../components/consent-banner";
 import { ConsentCentre } from "../../components/consent-centre";
 import { siteUrl } from "../../lib/site-config";
-import { DPB_URL, LEGAL_ENTITY, MINIMUM_AGE, NOTICE_EFFECTIVE_DATE, NOTICE_VERSION, PRIVACY_EMAIL } from "../../lib/privacy-config";
+import { DPB_URL, GEMINI_NOTICE, LEGAL_ENTITY, MINIMUM_AGE, NOTICE_EFFECTIVE_DATE, NOTICE_VERSION, PRIVACY_EMAIL, RETENTION } from "../../lib/privacy-config";
 import "../../components/consent.css";
 
 export const metadata = {
@@ -69,17 +68,12 @@ export default function PrivacyPage() {
           </nav>
 
           <div className="legal-body">
-            <p className="legal-meta">
-              <LegalReview note="Entire notice is draft wording pending review by Indian privacy counsel" /> This notice is a draft pending legal review.
-            </p>
-
             <section id="who-we-are">
               <h2>Who we are</h2>
               <p>
                 Corevolvix is operated by <strong>{LEGAL_ENTITY.name}</strong> (CIN {LEGAL_ENTITY.cin}; {LEGAL_ENTITY.roc}),
                 registered office: {LEGAL_ENTITY.registeredAddress}. We (&ldquo;Corevolvix&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)
-                are the Data Fiduciary for personal data collected through corevolvix.com.{" "}
-                <LegalReview note="Verify entity details against MCA master data / certificate of incorporation" />
+                are the Data Fiduciary for personal data collected through corevolvix.com.
               </p>
               <p>Contact for privacy questions: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.</p>
             </section>
@@ -95,7 +89,7 @@ export default function PrivacyPage() {
               </div>
               <p>
                 The contact form does not send your data to our servers. It prepares an email in your own email app, which you
-                review and send to {PRIVACY_EMAIL}. <LegalReview note="Confirm bases: s.6 consent vs s.7(a) voluntary provision" />
+                review and send to {PRIVACY_EMAIL}.
               </p>
             </section>
 
@@ -104,8 +98,8 @@ export default function PrivacyPage() {
               <p>
                 The chat assistant only starts after you tick the consent box in the chat window. Your messages (up to the
                 last ten in a conversation) are sent through our server to Google&apos;s Gemini API to generate a reply.
-                We do not store chat transcripts. Google processes them under its Gemini API terms and may retain them for a
-                limited period for abuse monitoring. <LegalReview note="Confirm Gemini API tier (paid vs free), Google retention period and whether data may be used to improve Google products" />
+                We do not store chat transcripts. Any of our server logs of a chat request are kept for at most 30 days.
+                {GEMINI_NOTICE}
               </p>
               <p>Please do not enter sensitive personal data in the chat. You can withdraw chat consent at any time from the chat window or <ConsentSettingsLinkInline />.</p>
             </section>
@@ -132,7 +126,6 @@ export default function PrivacyPage() {
                   <tbody>{processorRows.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
                 </table>
               </div>
-              <p><LegalReview note="Confirm processor list, data processing agreements and Zoho data-centre region" /></p>
             </section>
 
             <section id="cross-border">
@@ -140,23 +133,22 @@ export default function PrivacyPage() {
               <p>
                 Chat messages are processed by Google, and website requests by Vercel, on servers that may be outside India,
                 including in the United States. We transfer data only to countries not restricted by the Government of India
-                under section 16 of the DPDP Act. <LegalReview note="Verify no notified restriction applies; confirm transfer safeguards" />
+                under section 16 of the DPDP Act.
               </p>
             </section>
 
             <section id="retention">
               <h2>How long we keep data</h2>
               <ul>
-                <li>Enquiry emails: up to 24 months after our last interaction, unless a contract requires longer.</li>
-                <li>Service-update list: until you withdraw consent, then removed within 30 days.</li>
-                <li>Chat messages: not stored by us. Google&apos;s retention is set by its Gemini API terms.</li>
-                <li>Consent records: for as long as we rely on the consent and at least one year after it ends, to evidence compliance.</li>
-                <li>Data-rights requests and responses: 3 years from closure.</li>
-                <li>Hosting logs: kept by Vercel for a short period under its plan settings; security logs for at least one year where required.</li>
+                <li>Enquiry emails: {RETENTION.enquiries}.</li>
+                <li>Service-update list: {RETENTION.updates}.</li>
+                <li>Chat messages: {RETENTION.chatbot}.</li>
+                <li>Consent records: {RETENTION.consent}.</li>
+                <li>Data-rights requests and responses: {RETENTION.dataRights}.</li>
+                <li>Hosting and security logs: {RETENTION.hosting}.</li>
               </ul>
               <p>
-                When a purpose is no longer served, we erase the data unless the law requires us to keep it.{" "}
-                <LegalReview note="Confirm retention periods against DPDP Rules (incl. one-year log retention and 48-hour pre-erasure notice where applicable)" />
+                When a purpose is no longer served, we erase the data unless the law requires us to keep it.
               </p>
             </section>
 
@@ -172,8 +164,9 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 Use our <Link href="/data-rights/">data-rights request form</Link> or email{" "}
-                <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. We may ask you to verify your identity. We aim to respond
-                within 30 days. <LegalReview note="Confirm response timelines and identity verification process" />
+                <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>. We may ask you to verify your identity from the email
+                address you used with us. We aim to acknowledge within 48 hours and resolve within 7 days (and in any case
+                within the period permitted by law).
               </p>
             </section>
 
@@ -190,8 +183,7 @@ export default function PrivacyPage() {
                 purposes (analytics, marketing, service updates) has no effect on your access to the site. Withdrawing consent
                 stops the related processing going forward; processing already done remains lawful, and we will erase the data
                 collected under that consent unless the law requires us to keep it. Chat consent is needed to use the chat assistant,
-                and enquiry consent to answer your enquiry; if you withdraw them we can no longer provide that specific service.{" "}
-                <LegalReview note="s.6(4)-(6): confirm wording on consequences of withdrawal" />
+                and enquiry consent to answer your enquiry; if you withdraw them we can no longer provide that specific service.
               </p>
             </section>
 
@@ -219,8 +211,7 @@ export default function PrivacyPage() {
               <p>
                 The DPDP Act allows you to give, manage, review and withdraw consent through a Consent Manager registered with the
                 Data Protection Board of India. Corevolvix will accept and act on consent decisions communicated through a
-                registered Consent Manager once such services are available to us. Until then, use the settings above.{" "}
-                <LegalReview note="Rule 4 / First Schedule: confirm approach to Consent Manager integration" />
+                registered Consent Manager once such services are available to us. Until then, use the settings above.
               </p>
             </section>
 
@@ -241,8 +232,7 @@ export default function PrivacyPage() {
                 personal data. We do not track or monitor children or direct advertising at them. We do not offer a
                 verifiable-parental-consent process because the services are not for children; if we learn that a child has
                 provided data, we will delete it. A parent or lawful guardian can contact us through the{" "}
-                <Link href="/data-rights/">data-rights form</Link>.{" "}
-                <LegalReview note="s.9: self-declaration is not verification. Confirm this 'not for children' position is acceptable, or add verifiable parental consent" />
+                <Link href="/data-rights/">data-rights form</Link>.
               </p>
             </section>
 
@@ -257,8 +247,7 @@ export default function PrivacyPage() {
               <p>
                 If you are not satisfied with our response to your grievance, you may complain to the Data Protection Board of
                 India (<a href={DPB_URL} rel="noopener noreferrer">{DPB_URL.replace("https://", "")}</a>) after first using our
-                grievance process, as provided in section 13(3) of the DPDP Act.{" "}
-                <LegalReview note="Verify Board complaint route and commencement date of s.13 / s.27" />
+                grievance process, as provided in section 13(3) of the DPDP Act.
               </p>
             </section>
 
@@ -267,8 +256,7 @@ export default function PrivacyPage() {
               <p>
                 We will update the version and effective date above when this notice changes. If a change affects a purpose you
                 consented to, we will ask for your consent again. This notice is available in English; you may request it in any
-                language listed in the Eighth Schedule to the Constitution by emailing us.{" "}
-                <LegalReview note="s.5(3): confirm language-availability approach" />
+                language listed in the Eighth Schedule to the Constitution by emailing us.
               </p>
             </section>
           </div>

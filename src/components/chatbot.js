@@ -5,7 +5,7 @@ import { X, Send, Loader2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BotMascotIcon } from "./chatbot-icons";
-import { MINIMUM_AGE, NOTICE_VERSION } from "../lib/privacy-config";
+import { MINIMUM_AGE, NOTICE_VERSION, RETENTION } from "../lib/privacy-config";
 import { ConsentNotice } from "./consent-notice";
 import { getConsentId, hasConsent, recordConsent } from "../lib/consent";
 import { useConsentSnapshot } from "../lib/use-consent";
@@ -190,7 +190,7 @@ export function Chatbot() {
                       data="the messages you type (no account or contact details are requested)"
                       purpose="to generate answers about Corevolvix with Google's Gemini AI"
                       recipients="Google (Gemini API), possibly outside India; we do not store transcripts"
-                      retention="not stored by us; Google's own retention applies"
+                      retention={RETENTION.chatbot}
                     />
                     <label className="consent-check">
                       <input

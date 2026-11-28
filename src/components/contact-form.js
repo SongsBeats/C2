@@ -4,7 +4,7 @@ import { ArrowRight, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { recordConsent } from "../lib/consent";
-import { MINIMUM_AGE } from "../lib/privacy-config";
+import { MINIMUM_AGE, RETENTION } from "../lib/privacy-config";
 import { ConsentNotice } from "./consent-notice";
 import "./consent.css";
 
@@ -81,7 +81,7 @@ export function ContactForm() {
           data="name, work email, company, role (optional), area of interest and your message"
           purpose="to reply to your enquiry. Updates are sent only if you tick the optional box below"
           recipients="our mailbox provider (Zoho Mail) and your own email provider; not sold or shared for advertising"
-          retention="up to 24 months after our last contact"
+          retention={RETENTION.enquiries}
         />
         <label className="consent-check">
           <input name="consent-enquiry" type="checkbox" required />

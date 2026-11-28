@@ -186,6 +186,31 @@ Status: Done = implemented in code/docs; Partial = implemented but needs process
 | D35 | Replaced the star launcher with a glossy white sphere mascot (`BotMascotIcon`): navy #0F1E4A visor (no black), brand-blue / cyan rim glow (no magenta), two glowing white oval eyes that blink and glance; reduced-motion fallback. The sphere is the 56px (52px mobile) button; CE avatars inside the chat are unchanged. | Matches the user's reference image, recoloured to the Corevolvix palette |
 | D36 | Registered address updated in `LEGAL_ENTITY.registeredAddress` (and grievance postal address, runbook template, progress log) to: H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090 | Owner-supplied registered address; "Hyd" abbreviation dropped as redundant with Hyderabad |
 
+
+### Finalisation without a lawyer (28 Nov 2026)
+
+| # | Decision | Why |
+| --- | --- | --- |
+| D37 | Grievance Officer published as a role, not a person: "Grievance Officer, COREVOLVIX PRIVATE LIMITED", email info@corevolvix.com, postal = registered address. Response: acknowledge within 48 hours, resolve within 7 days (and in any case within the period permitted by law). | Owner is an employee who built the site; directors should ensure the inbox is monitored. No personal name published. |
+| D38 | Retention defaults published: chat transcripts not stored by us, our chat request logs ≤ 30 days; enquiries 1 year after last contact; data-rights records 3 years; consent records while active + 3 years (or as the Rules require); hosting/security logs per Vercel, max 1 year. | Owner approved going live without a lawyer; periods chosen as conservative defaults |
+| D39 | Privacy Notice describes a paid / billing-enabled Gemini API plan; code comments in `privacy-config.js` and `api/chat.js` warn that the free tier may let Google use content to improve products and the notice must be updated first. | Keep the public wording accurate and neutral |
+| D40 | All visible [LEGAL REVIEW] badges and "draft pending legal review" lines removed from the website. `LegalReview` component deleted. Notice version bumped to `2026-11-28.3`. | Owner approved going live; a lawyer can still review later (list below) |
+
+**For a lawyer to review later** (no longer shown on the site):
+
+1. Full Privacy Notice and Terms wording.
+2. Lawful basis per purpose (consent vs s.7 legitimate use), especially the consent checkbox on the data-rights form.
+3. Retention periods against the DPDP Rules (including any pre-erasure notice).
+4. Gemini paid-tier data-use statement and Google's then-current API terms.
+5. Processor contracts / DPAs (Vercel, Google, Zoho) and Zoho data-centre region.
+6. Cross-border transfers (s.16) and any government restriction list.
+7. Children: whether an 18+ self-declaration is enough, or verifiable parental consent is needed.
+8. Consent Manager integration once registered managers are in use.
+9. Board complaint route and commencement of s.13 / s.27.
+10. s.5(3) language-availability approach.
+11. `BREACH_RUNBOOK.md` roles, templates and timelines.
+12. Entity details against the official MCA master data (including the NIC "AIR TRANSPORT" aggregator mislabel).
+
 ## What was built
 
 - **Consent framework**: per-purpose, unticked opt-ins; local consent records + `/api/consent` log; notice versioning that forces re-consent.
@@ -200,11 +225,12 @@ Status: Done = implemented in code/docs; Partial = implemented but needs process
 
 ## Needs lawyer review
 
-All on-page items carry a visible **[LEGAL REVIEW]** badge (`src/components/legal-review.js`; grep `LegalReview`).
+Visible [LEGAL REVIEW] badges have been removed from the site (D40). The list of items still worth a later legal review is under D40 above.
 
-1. Entire Privacy Notice and Terms wording.
-2. Legal entity details (now filled: COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, Hyderabad) and jurisdiction clause: verify against MCA records.
-3. Grievance Officer name (placeholder) and response timelines (7 days acknowledge / 30 days resolve).
+Previously flagged items, status as of this finalisation:
+1. Entire Privacy Notice and Terms wording — published; lawyer review deferred.
+2. Legal entity details (COREVOLVIX PRIVATE LIMITED, CIN U62020TS2025PTC204933, Hyderabad, Pragatinagar address) and jurisdiction (Hyderabad, Telangana) — published; verify against MCA records when a lawyer is available.
+3. Grievance Officer is role-based (no personal name); response: 48 hours / 7 days.
 4. Lawful basis per purpose — consent vs "legitimate use" s.7(a) for voluntarily sent enquiries.
 5. Retention periods (enquiries 24 months, rights requests 3 years, consent records ≥1 year after end, logs ≥1 year per Rules).
 6. Gemini tier and Google's retention/training terms; cross-border transfer statement (s.16).
@@ -217,7 +243,7 @@ All on-page items carry a visible **[LEGAL REVIEW]** badge (`src/components/lega
 
 - **O1 Durable consent store**: Vercel function logs expire quickly. Add Vercel Postgres/Neon or Upstash KV (encrypted, access-controlled) and write records from `api/consent.js`; keep ≥ the reviewed retention period.
 - **O2 Data-rights delivery**: set `DATA_RIGHTS_WEBHOOK_URL` (+ token) in Vercel env to a ticketing/mail automation; until then it falls back to the user's email app.
-- **O3 Appoint Grievance Officer** and set the name in `GRIEVANCE_OFFICER` in `src/lib/privacy-config.js` (entity details are already filled).
+- **O3** Role-based Grievance Officer is published. Directors should name the person who monitors info@corevolvix.com and, when ready, can add that name in `GRIEVANCE_OFFICER`.
 - **O4 Updates list**: no mailing tool exists; if one is added, honour the `updates` consent and include unsubscribe.
 - **O5 Processor DPAs** and confirm Gemini paid tier.
 - **O6 Durable rate limiting** (Vercel Firewall rule or KV) and Gemini budget alerts.

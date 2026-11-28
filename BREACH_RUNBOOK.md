@@ -1,6 +1,6 @@
 # Personal Data Breach Runbook — Corevolvix website (corevolvix.com)
 
-> **[LEGAL REVIEW]** Draft operational runbook. Timelines follow the Digital Personal Data Protection Act, 2023 (s.8(6)) and DPDP Rules, 2025 (Rule 7) as understood on 28 Nov 2026. Have counsel confirm before relying on it, and check the Board's current intimation form/portal at https://dpbi.gov.in.
+> Internal runbook. Timelines follow the Digital Personal Data Protection Act, 2023 (s.8(6)) and DPDP Rules, 2025 (Rule 7) as understood on 28 Nov 2026. Have a lawyer confirm before relying on it in a live incident, and check the Board's current intimation form at https://dpbi.gov.in.
 
 A **personal data breach** is any unauthorised processing, or accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access to personal data, that compromises its confidentiality, integrity or availability (DPDP Act s.2(u)). There is **no materiality threshold**: every breach of personal data must be intimated.
 
@@ -18,9 +18,9 @@ A **personal data breach** is any unauthorised processing, or accidental disclos
 
 | Role | Who | Responsibility |
 | --- | --- | --- |
-| Incident Lead | [Name] **[LEGAL REVIEW: assign]** | Owns the response, decides on escalation, keeps the timeline |
-| Technical Lead | [Name] | Containment, evidence preservation, root cause |
-| Grievance Officer / DPO contact | [Grievance Officer name — to be appointed] | Board and user communications, single contact point |
+| Incident Lead | Nominated by management (a director or their delegate) | Owns the response, decides on escalation, keeps the timeline |
+| Technical Lead | Nominated website / IT lead | Containment, evidence preservation, root cause |
+| Grievance Officer / DPO contact | Grievance Officer, COREVOLVIX PRIVATE LIMITED (info@corevolvix.com) | Board and user communications, single contact point |
 | Legal counsel | [Firm / person] | Reviews notices, advises on deadlines and extensions |
 | Management sign-off | [Director] | Approves notices and public statements |
 
@@ -61,10 +61,10 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 
 ### Template A — Initial intimation to the Data Protection Board (without delay)
 
-> **To:** Data Protection Board of India — via the Board's online intimation form at https://dpbi.gov.in **[LEGAL REVIEW: confirm current channel]**
+> **To:** Data Protection Board of India — via the Board's online intimation form at https://dpbi.gov.in (confirm the current channel if the Board updates it)
 > **Subject:** Intimation of personal data breach — Corevolvix / COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933)
 >
-> 1. **Data Fiduciary:** COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933), H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090; contact: [Grievance Officer name], info@corevolvix.com, [phone].
+> 1. **Data Fiduciary:** COREVOLVIX PRIVATE LIMITED (CIN U62020TS2025PTC204933), H No:177, Devender Nagar, Bachupalli (V), Kukatpally, Pragatinagar, Hyderabad, Telangana, India, 500090; contact: Grievance Officer, COREVOLVIX PRIVATE LIMITED, info@corevolvix.com.
 > 2. **Description and nature of the breach:** [e.g. unauthorised access to the info@corevolvix.com mailbox].
 > 3. **Date/time we became aware:** [DD Mon YYYY, HH:MM IST].
 > 4. **Timing/duration of the breach:** [start – end, or "ongoing"].
@@ -83,7 +83,7 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 > 4. Findings regarding the person(s) who caused the breach, if known.
 > 5. Remedial measures to prevent recurrence.
 > 6. Report on intimations given to affected Data Principals (date, method, number notified; copy of notice attached).
-> 7. Contact for follow-up: [Grievance Officer], info@corevolvix.com.
+> 7. Contact for follow-up: Grievance Officer, COREVOLVIX PRIVATE LIMITED, info@corevolvix.com.
 
 ### Template C — Notice to affected users (without delay, plain language)
 
@@ -98,10 +98,10 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 > **What this may mean for you:** [e.g. you may receive phishing emails that appear to come from us].
 > **What we have done:** [containment and fixes], and we have informed the Data Protection Board of India.
 > **What you can do:** [e.g. be cautious of unexpected emails asking for passwords or payments; we will never ask for these; change any reused password].
-> **Questions:** Contact [Grievance Officer name], Grievance Officer, at info@corevolvix.com or [phone]. Please keep this email for your records.
+> **Questions:** Contact the Grievance Officer, COREVOLVIX PRIVATE LIMITED, at info@corevolvix.com. Please keep this email for your records.
 >
 > We are sorry this happened.
-> [Name], [Title], COREVOLVIX PRIVATE LIMITED (Corevolvix)
+> Grievance Officer, COREVOLVIX PRIVATE LIMITED (Corevolvix)
 >
 > *(Send through the contact registered with us, e.g. the email address you used, in a form the person can keep. Rule 7(1)/(4).)*
 
@@ -122,11 +122,11 @@ Detection sources: Vercel alerts/logs, unusual Gemini API usage or billing, Zoho
 | Remediation & owner | |
 | Closed (date) | |
 
-Retain incident records for at least as long as counsel advises (suggest ≥ 3 years). **[LEGAL REVIEW]**
+Retain incident records for at least 3 years, or longer if a lawyer later advises it.
 
 ## 7A. Additional rule references
 
-- Rule 6 (reasonable security safeguards): encryption/obfuscation, access control, logging and monitoring, backups, and retention of relevant logs for **one year**. Keep Vercel/Zoho/GitHub audit logs for at least that long (export them; Vercel retention is short). **[LEGAL REVIEW]**
+- Rule 6 (reasonable security safeguards): encryption/obfuscation, access control, logging and monitoring, backups, and retention of relevant logs for **one year**. Keep Vercel/Zoho/GitHub audit logs for at least that long (export them; Vercel retention is short).
 - Processor contracts must oblige processors to tell us promptly of any breach (Vercel, Google, Zoho DPAs).
 - A breach affecting any one person must be intimated; there is no minimum count or harm threshold.
 

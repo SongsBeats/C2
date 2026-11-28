@@ -1,5 +1,9 @@
 // Vercel Serverless Function for Corevolvix AI Chatbot
 // This runs on Vercel even with static export enabled
+// Gemini API: this project is assumed to use a paid / billing-enabled Google AI
+// plan. If the key is on the free tier, Google may use submitted content to
+// improve its products — update GEMINI_NOTICE in src/lib/privacy-config.js and
+// the Privacy Notice before switching to the free tier.
 import { NOTICE_VERSION } from "../src/lib/privacy-config.js";
 import { applyCors, clientIp, createRateLimiter, parseBody } from "./_lib/guard.js";
 

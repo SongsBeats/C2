@@ -14,7 +14,7 @@ export function SiteFooter() {
           <p>Business transformation through process, technology, AI and architecture.</p>
           <a className="text-link" href="mailto:info@corevolvix.com">info@corevolvix.com <ArrowUpRight size={17} /></a>
           <p className="footer-grievance">
-            Grievance Officer: {GRIEVANCE_OFFICER.name} ·{" "}
+            {GRIEVANCE_OFFICER.name} —{" "}
             <a href={`mailto:${GRIEVANCE_OFFICER.email}?subject=Privacy%20grievance`}>{GRIEVANCE_OFFICER.email}</a>
           </p>
         </div>

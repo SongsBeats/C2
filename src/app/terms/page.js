@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PageHero } from "../../components/page-hero";
-import { LegalReview } from "../../components/legal-review";
 import { GrievanceContact } from "../../components/grievance-contact";
 import { siteUrl } from "../../lib/site-config";
 import { LEGAL_ENTITY, NOTICE_EFFECTIVE_DATE, PRIVACY_EMAIL } from "../../lib/privacy-config";
@@ -34,7 +33,6 @@ export default function TermsPage() {
             <a href="#contact">Contact</a>
           </nav>
           <div className="legal-body">
-            <p className="legal-meta"><LegalReview note="Entire Terms are draft wording pending legal review" /> These terms are a draft pending legal review.</p>
 
             <section id="use">
               <h2>Using this website</h2>
@@ -63,13 +61,12 @@ export default function TermsPage() {
               <h2>Disclaimers</h2>
               <p>
                 The site is provided &ldquo;as is&rdquo;. To the extent permitted by law, Corevolvix is not liable for losses arising
-                from reliance on general website information. <LegalReview note="Review liability wording under Indian law" />
+                from reliance on general website information.
               </p>
             </section>
 
             <section id="data-protection">
               <h2>Data protection</h2>
-              <p><LegalReview note="Data-protection clause: confirm wording with counsel" /></p>
               <p>
                 Corevolvix processes personal data collected through this website as a Data Fiduciary under the Digital Personal
                 Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025. In particular, we:
@@ -92,7 +89,7 @@ export default function TermsPage() {
 
             <section id="law">
               <h2>Governing law</h2>
-              <p>These terms are governed by the laws of India. Courts at {LEGAL_ENTITY.jurisdictionCity}, India have exclusive jurisdiction. <LegalReview note="Confirm jurisdiction (registered office is in Hyderabad, Telangana)" /></p>
+              <p>These terms are governed by the laws of India. Courts at {LEGAL_ENTITY.jurisdictionCity}, India have exclusive jurisdiction.</p>
             </section>
 
             <section id="contact">
